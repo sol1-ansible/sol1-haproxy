@@ -1,9 +1,7 @@
 ---
 - name: haproxy.install.preflight | Install python helpers needed by the role on Debian/Ubuntu
   ansible.builtin.apt:
-    name:
-      - python3-apt
-      - python3-debian
+    name: "{{ req_packages }}"
     state: present
     update_cache: true
     cache_valid_time: 3600
@@ -19,11 +17,9 @@
     manager: auto
 
 - name: haproxy.install.preflight | Work out what needs installing and who owns haproxy.cfg
-  ansible.builtin.set_fact:
+  vars:
     _installed_haproxy_version: "{{ (ansible_facts.packages.haproxy | default([{}]))[0].version | default('') }}"
     _installed_dataplaneapi_version: "{{ (ansible_facts.packages.dataplaneapi | default([{}]))[0].version | default('') }}"
-    
-- name: haproxy.install.preflight | Work out what needs installing and who owns haproxy.cfg
   ansible.builtin.set_fact:
     _haproxy_install_required: "{{ not (_installed_haproxy_version is match('^' ~ (_haproxy_version | string | regex_escape) ~ '\\.')) }}"
     _dataplaneapi_install_required: "{{ haproxy_dataplaneapi_enabled and (_installed_dataplaneapi_version != (_dataplaneapi_version | default(''))) }}"

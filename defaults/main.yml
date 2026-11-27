@@ -1,6 +1,5 @@
 # defaults file for haproxy
 ---
-
 haproxy_dataplaneapi_enabled: false
 haproxy_dataplaneapi_rebootstrap: false
 
