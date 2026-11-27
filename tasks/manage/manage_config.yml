@@ -1,16 +1,13 @@
 ---
-# Read the configuration HAProxy is currently running from the Data Plane API (v3).
-# Everything lands in _dpa_current_config so later tasks can diff it against the
-# inventory and open a transaction (POST transactions?version=_dpa_current_config.version)
-# to add or remove what differs.
-#
-# Verified against the dataplaneapi 3.3.5 OpenAPI spec:
-#   GET /v3/services/haproxy/configuration/version    -> integer
-#   GET /v3/services/haproxy/configuration/raw        -> text/plain, Configuration-Version/-Checksum headers
-#   GET /v3/services/haproxy/configuration/<section>?full_section=true -> JSON list, each object carrying its
-#       child resources: defaults.acl_list, resolvers.nameservers, userlists.users/groups,
-#       frontends.binds/acl_list/backend_switching_rule_list (use_backend), backends.servers/acl_list
-
+- name: haproxy.manage | Ensure haproxy and dataplaneapi are running before using the API
+  ansible.builtin.systemd:
+    name: "{{ item }}"
+    state: started
+    enabled: true
+  loop:
+    - haproxy
+    - dataplaneapi
+    
 - name: haproxy.manage | Write ACL files out if they are defined
   when: haproxy_acl_files | length > 0
   vars:

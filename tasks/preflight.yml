@@ -40,5 +40,5 @@
       - haproxy_global_stats is mapping
       - haproxy_global_stats.sockets | default([]) | length > 0
     fail_msg: >-
-      dataplaneapi needs haproxy_dataplaneapi_password set and at least one stats socket in haproxy_global_stats
+      dataplaneapi needs dataplaneapi_haproxy_password set and at least one stats socket in haproxy_global_stats
       (it is the runtime API, and the bootstrap haproxy.cfg has no other listener for 'haproxy -c' to accept)
