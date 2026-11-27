@@ -48,6 +48,10 @@ haproxy_global_ssl_default_server_options: 'no-sslv3'
 haproxy_global_option: []
 
 # defaults section
+# Name of the defaults section. Every frontend/backend/listen is rendered with
+# "from <name>" so the inheritance is explicit (dataplaneapi otherwise names an
+# anonymous section unnamed_defaults_1). Set to '' for a bare, anonymous defaults.
+haproxy_defaults_name: ansible_managed
 haproxy_defaults_log: global
 haproxy_defaults_mode: http
 haproxy_defaults_option:

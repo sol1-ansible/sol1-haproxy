@@ -1,14 +1,18 @@
 """Section-level diff of two haproxy.cfg texts.
 
 Both texts are normalised the same way: comments and blank lines dropped, whitespace
-collapsed, section headers reduced to "<type> <name>" (a bare "defaults" and
-"defaults <name>" compare equal, and "from <x>" is stripped because dataplaneapi
-adds it). Lines inside a section are compared as a multiset, since dataplaneapi
-reorders keywords when it rewrites the file.
+collapsed, section headers reduced to "<type> <name>". A bare "defaults" compares
+equal to "defaults unnamed_defaults_<n>", the name dataplaneapi gives an anonymous
+section when it rewrites the file; any other defaults name is part of the key. A
+"from <name>" on a frontend/backend/listen header is kept as a line of that section
+so a change of defaults inheritance is detected (except "from unnamed_defaults_<n>").
+Lines inside a section are compared as a multiset, since dataplaneapi reorders
+keywords when it rewrites the file.
 """
 import re
 
-SECTION_RE = re.compile(r'^(global|defaults|frontend|backend|listen|userlist|resolvers|peers|cache|program|ring|http-errors|mailers)(?:\s+(\S+))?(?:\s+from\s+\S+)?\s*$')
+SECTION_RE = re.compile(r'^(global|defaults|frontend|backend|listen|userlist|resolvers|peers|cache|program|ring|http-errors|mailers)(?:\s+(\S+))?(?:\s+from\s+(\S+))?\s*$')
+UNNAMED_DEFAULTS_RE = re.compile(r'^unnamed_defaults_\d+$')
 
 
 def _sections(text):
@@ -19,9 +23,14 @@ def _sections(text):
             continue
         m = SECTION_RE.match(line)
         if m:
-            kind, name = m.group(1), m.group(2)
-            key = kind if kind in ('global', 'defaults') else f'{kind} {name}'
+            kind, name, parent = m.group(1), m.group(2), m.group(3)
+            if kind == 'global' or (kind == 'defaults' and (not name or UNNAMED_DEFAULTS_RE.match(name))):
+                key = kind
+            else:
+                key = f'{kind} {name}'
             out.setdefault(key, [])
+            if parent and not UNNAMED_DEFAULTS_RE.match(parent):
+                out[key].append(f'from {parent}')
             continue
         if key is not None:
             out[key].append(line)

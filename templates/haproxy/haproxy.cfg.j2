@@ -19,7 +19,7 @@ global
 {% if not haproxy_dataplaneapi_enabled or _haproxy_render_full | default(false) %}
 #--#
 # Defaults
-defaults
+defaults{{ (' ' ~ haproxy_defaults_name) if haproxy_defaults_name | default('') else '' }}
 {% include 'defaults.cfg.j2' %}
 #--#
 # Resolvers

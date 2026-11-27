@@ -56,6 +56,7 @@ This role is currently still a WIP being adapted for a more streamlined approach
 * `haproxy_global_peers.{n}.peers.{n}.listen`: [required]: IP and port for peer to listen/connect to (e.g. `192.168.0.1:1024`)
 * `haproxy_global_raw_options`: [default: `[]`]: Additional arbitrary lines to insert in the section
 
+* `haproxy_defaults_name`: [default: `ansible_managed`]: Name of the `defaults` section. Every frontend, backend and listen is rendered with `from <name>` so the inheritance is explicit in the file and in the Data Plane API. Set to `""` for an anonymous `defaults` (dataplaneapi then names it `unnamed_defaults_1` when it rewrites the file)
 * `haproxy_defaults_log`: [default: `global`]: Enable per-instance logging of events and traffic. `global` should be used when the instance's logging parameters are the same as the global ones. This is the most common usage
 * `haproxy_defaults_logformat`: [optional]: Allows you to customize the logs in http mode and tcp mode (e.g. `'"%{+Q}o\ %t\ %s\ %{-Q}r"'`)
 * `haproxy_defaults_mode`: [default: `http`]: Set the running mode or protocol of the instance

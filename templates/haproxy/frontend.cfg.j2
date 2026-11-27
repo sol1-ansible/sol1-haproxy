@@ -1,5 +1,5 @@
 {% for frontend in haproxy_frontend %}
-frontend {{ frontend.name }}
+frontend {{ frontend.name }}{{ (' from ' ~ haproxy_defaults_name) if haproxy_defaults_name | default('') else '' }}
 {% if frontend.description is defined %}
   description {{ frontend.description }}
 {% endif %}
