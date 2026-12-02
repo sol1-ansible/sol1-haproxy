@@ -1,7 +1,8 @@
 ## HAProxy
 
 **Updated Sol1 HAProxy Role**
-This role is currently still a WIP being adapted for a more streamlined approach.
+This role has been superceded by https://github.com/sol1-ansible/sol1-haproxy-dpa.
+This role will no longer be actively maintained and will eventually be sunset completely.
 
 ### Installation Variables
 **Universal**

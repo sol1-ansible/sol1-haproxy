@@ -1,4 +1,18 @@
 ---
+- name: haproxy | Check if the dataplaneapi marker file exists
+  ansible.builtin.stat:
+    path: "/etc/haproxy/.dpa"
+  register: _dpa_marker
+
+- name: haproxy | Fail if the dataplaneapi marker file exists
+  ansible.builtin.assert:
+    that:
+      - not _dpa_marker.stat.exists
+    fail_msg: >-
+      Detected the presence of the dataplaneapi marker file at /etc/haproxy/.dpa. 
+      This indicates that the HAProxy Dataplane API is installed using the updated role at https://github.com/sol1-ansible/sol1-haproxy-dpa. 
+      Please update this playbook to use the new role or remove the Dataplane API and marker file.
+
 - name: HAProxy | Import vars builder task
   ansible.builtin.import_tasks: vars.yml
 
