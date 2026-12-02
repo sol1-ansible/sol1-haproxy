@@ -90,3 +90,8 @@
         that: _after.in_sync
         fail_msg: "live config still differs after the push: {{ _after | to_json }}"
         success_msg: "live config now version {{ _dpa_raw_after.configuration_version | default('?') }} and in sync with the dataset"
+
+    - name: haproxy.sync | Remove the temporary rendered config file
+      ansible.builtin.file:
+        path: "{{ _haproxy_config_file }}.ansible"
+        state: absent
