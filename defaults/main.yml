@@ -11,7 +11,7 @@ default_dataplaneapi_config_dir: /etc/dataplaneapi
 
 default_dataplaneapi_haproxy_userlist: dataplaneapi
 default_dataplaneapi_haproxy_user: dataplaneapi
-default_dataplaneapi_haproxy_password: ""
+default_dataplaneapi_haproxy_password: "dataplaneapi"
 
 default_dataplaneapi_host: 127.0.0.1
 default_dataplaneapi_port: 5555
